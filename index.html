@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Techrution Institute ERP</title>
+<style>
+:root{--blue:#0b88d1;--dark:#363435;--bg:#f4f7fb;--card:#fff;--muted:#748093;--line:#e7edf4;--green:#16a36a;--red:#e24c4c;--amber:#d89012;--shadow:0 8px 26px rgba(26,45,76,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#222b38;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0} .app{display:flex;min-height:100vh}.sidebar{width:248px;background:#222528;color:white;position:fixed;inset:0 auto 0 0;padding:22px 15px;display:flex;flex-direction:column;z-index:10}.brand{display:flex;gap:12px;align-items:center;padding:0 10px 22px;border-bottom:1px solid #414447}.logo{height:40px;width:40px;border:2px solid var(--blue);border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:900;letter-spacing:-2px}.brand strong{font-size:15px;display:block}.brand small{color:#9ca7b4;font-size:11px}.nav{padding-top:20px;display:flex;flex-direction:column;gap:5px}.nav button{background:transparent;color:#bfc6ce;text-align:left;padding:12px 13px;border-radius:10px;font-size:13px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#32383b;color:white}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:20px;font-size:16px;text-align:center}.sidebar-foot{margin-top:auto;color:#9ba5af;font-size:11px;padding:12px}.main{margin-left:248px;width:calc(100% - 248px);padding:28px 32px 48px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.topbar h1{font-size:23px;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:5px}.top-actions{display:flex;gap:10px;align-items:center}.btn{border-radius:9px;padding:10px 14px;font-weight:650;font-size:13px;display:inline-flex;gap:7px;align-items:center}.btn.primary{background:var(--blue);color:white}.btn.soft{background:#eaf5fc;color:#1277b2}.btn.outline{background:white;border:1px solid var(--line);color:#344055}.btn.danger{background:#fff1f1;color:#c43e3e}.btn:hover{filter:brightness(.97)}.cards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:15px;margin-bottom:19px}.stat{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:17px 18px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{background:#edf7fd;color:var(--blue);border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font-size:16px}.stat-value{font-size:24px;font-weight:750;margin:12px 0 3px;letter-spacing:-.5px}.stat-foot{font-size:11px;color:var(--muted)}.content-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel-title h2{font-size:15px;margin:0}.panel-title span{font-size:12px;color:var(--muted)}.chart{height:200px;display:flex;align-items:flex-end;gap:10px;padding:10px 8px 24px;border-bottom:1px solid var(--line);position:relative}.bar-group{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:5px;position:relative}.bar{width:35%;min-height:2px;border-radius:5px 5px 0 0;background:var(--blue)}.bar.exp{background:#aebac7}.bar-group small{position:absolute;bottom:-22px;color:var(--muted);font-size:10px}.legend{display:flex;gap:15px;margin-top:12px;color:var(--muted);font-size:11px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--blue);margin-right:5px}.legend i.gray{background:#aebac7}.list{display:flex;flex-direction:column}.list-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f0f3f7;gap:12px}.list-row:last-child{border-bottom:0}.row-left{display:flex;align-items:center;gap:10px;min-width:0}.bubble{width:34px;height:34px;border-radius:11px;background:#edf6fc;color:var(--blue);display:grid;place-items:center;font-size:14px;flex:none}.row-title{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row-meta{font-size:11px;color:var(--muted);margin-top:3px}.row-amount{font-size:13px;font-weight:700;white-space:nowrap}.table-panel{padding:0;overflow:hidden}.table-top{padding:18px 18px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.table-top h2{margin:0;font-size:15px}.tools{display:flex;gap:8px;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 11px;min-width:190px;font-size:12px;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:#86c6eb;box-shadow:0 0 0 3px #e3f4ff;outline:none}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:12px 17px;text-align:left;border-top:1px solid #edf1f5;font-size:12px}th{background:#fafbfd;color:#748093;font-size:11px;font-weight:650}td{color:#303949}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:700}.paid{background:#eaf8f0;color:#138452}.pending{background:#fff5e4;color:#ad720d}.overdue{background:#fff0f0;color:#c64242}.activepill{background:#e8f4fd;color:#137bb4}.empty{padding:35px;text-align:center;color:#8792a0;font-size:13px}.page{display:none}.page.show{display:block}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:650;color:#455064}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:white;font-size:13px;width:100%}.field textarea{min-height:75px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.modal-back{position:fixed;inset:0;background:rgba(15,24,35,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal-back.open{display:flex}.modal{background:white;width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:22px;box-shadow:0 25px 70px rgba(0,0,0,.18)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:18px;margin:0}.close{background:#f1f4f7;border-radius:8px;width:32px;height:32px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.toast{position:fixed;bottom:22px;right:22px;background:#25292b;color:white;padding:13px 16px;border-radius:11px;box-shadow:0 10px 30px #0002;z-index:50;display:none;font-size:13px}.toast.show{display:block}.mini{color:var(--muted);font-size:11px}.actions-cell button{margin-right:4px}.footer-note{font-size:11px;color:#8490a0;padding:15px 4px}.select-sm{border:1px solid var(--line);padding:8px;border-radius:8px;background:#fff;font-size:12px}.mobile-menu{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.main{padding:22px}}
+@media(max-width:700px){.sidebar{width:68px;padding:15px 8px}.brand{padding:0 4px 18px;justify-content:center}.brand-text,.nav-label,.sidebar-foot{display:none}.nav button{justify-content:center;padding:13px 8px}.main{margin-left:68px;width:calc(100% - 68px);padding:17px 12px}.topbar h1{font-size:19px}.top-actions .btn span{display:none}.cards{gap:9px}.stat{padding:13px}.stat-value{font-size:19px}.stat-head{font-size:10px}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.table-top{align-items:flex-start;flex-direction:column}.search{min-width:0;width:100%}table{min-width:740px}.table-panel{overflow-x:auto}.top-actions{gap:5px}.btn{padding:9px 10px}}
+#appLock{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#202326,#363435 60%,#0b88d1);display:flex;align-items:center;justify-content:center;padding:20px}
+#appLock .lock-card{background:#fff;width:min(390px,100%);border-radius:20px;padding:32px;box-shadow:0 30px 90px #0005;text-align:center}
+#appLock .lock-mark{width:58px;height:58px;border:3px solid #0b88d1;border-radius:18px;margin:0 auto 18px;display:grid;place-items:center;font-weight:900;font-size:22px;color:#363435}
+#appLock h2{margin:0 0 8px;color:#363435}#appLock p{color:#748093;font-size:13px;margin:0 0 20px}
+#appLock input{width:100%;border:1px solid #e7edf4;border-radius:10px;padding:13px;font-size:18px;text-align:center;letter-spacing:4px;margin-bottom:12px}
+#appLock button{width:100%;background:#0b88d1;color:white;border-radius:10px;padding:12px;font-weight:700}
+.voucher-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.prog-switch{display:flex;gap:6px;margin:14px 0 0;background:#2d3134;padding:4px;border-radius:11px}
+.prog-switch button{flex:1;background:transparent;color:#bfc6ce;border-radius:8px;padding:8px 4px;font-size:12px;font-weight:650}
+.prog-switch button.on{background:var(--blue);color:#fff}
+body.ads{--blue:#e8590c}
+body.ads .only-main{display:none}
+body:not(.ads) .only-adp{display:none}
+.subjbox{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:13px}
+.subjbox label{font-size:12px;display:flex;gap:7px;align-items:center;font-weight:500;color:#303949}
+.subjbox label.all{grid-column:1/-1;font-weight:700}
+.sublabel{font-size:12px;font-weight:650;color:#455064;display:block;margin-bottom:6px}
+@media(max-width:700px){.prog-switch{flex-direction:column}.prog-switch button{font-size:9px;padding:6px 2px}}
+</style></head><body>
+<div id="appLock"><div class="lock-card"></div></div>
+<div class="app"><aside class="sidebar"><div class="brand"><div class="logo">T</div><div class="brand-text"><strong>TECHRUTION</strong><small id="brandSub">Institute ERP</small></div></div><div class="prog-switch" id="progSwitch"></div>
+<nav class="nav" id="nav"><button class="active" data-page="dashboard"><span class="ico">▦</span><span class="nav-label">Dashboard</span></button><button class="only-main" data-page="students"><span class="ico">♙</span><span class="nav-label">Admissions & Students</span></button><button class="only-main" data-page="courses"><span class="ico">▤</span><span class="nav-label">Courses</span></button><button class="only-adp" data-page="dept_CS"><span class="ico">♙</span><span class="nav-label">ADP (CS)</span></button><button class="only-adp" data-page="dept_IT"><span class="ico">♙</span><span class="nav-label">ADP (IT)</span></button><button class="only-adp" data-page="dept_English"><span class="ico">♙</span><span class="nav-label">ADP (English)</span></button><button class="only-adp" data-page="subjects"><span class="ico">▤</span><span class="nav-label">Subjects</span></button><button data-page="fees"><span class="ico">▣</span><span class="nav-label">Fee Collection</span></button><button data-page="expenses"><span class="ico">↗</span><span class="nav-label">Expenses</span></button><button data-page="bills"><span class="ico">▤</span><span class="nav-label">Monthly Bills</span></button><button data-page="income"><span class="ico">↙</span><span class="nav-label">Income</span></button><button data-page="ledger"><span class="ico">≡</span><span class="nav-label">Ledger</span></button><button data-page="reports"><span class="ico">▥</span><span class="nav-label">Reports</span></button><button data-page="settings"><span class="ico">⚙</span><span class="nav-label">Settings & Backup</span></button></nav><div class="sidebar-foot">Techrution Institute • Cloud</div></aside>
+<main class="main"><header class="topbar"><div><h1 id="pageTitle">Dashboard</h1><div class="sub" id="pageSub">Institute overview & financial snapshot</div></div><div class="top-actions"><button class="btn outline" onclick="backupData()">⬇ <span>Backup</span></button><button class="btn primary" onclick="openStudentModal()">＋ <span>New Admission</span></button></div></header>
+<section class="page show" id="dashboard"><div class="cards" id="dashCards"></div><div class="cards only-adp" id="deptCards"></div><div class="content-grid"><div class="panel"><div class="panel-title"><h2>Income vs Expenses</h2><span>Last 6 months</span></div><div class="chart" id="chart"></div><div class="legend"><span><i></i> Income</span><span><i class="gray"></i> Expenses</span></div></div><div class="panel"><div class="panel-title"><h2>Fee dues overview</h2><span id="dueCount"></span></div><div class="list" id="dueList"></div></div></div><div class="content-grid"><div class="panel"><div class="panel-title"><h2>Recent fee payments</h2><button class="btn soft" onclick="go('fees')">View all</button></div><div class="list" id="recentPayments"></div></div><div class="panel"><div class="panel-title"><h2>Recent expenses</h2><button class="btn soft" onclick="go('expenses')">View all</button></div><div class="list" id="recentExpenses"></div></div></div></section>
+<section class="page" id="students"><div class="panel table-panel"><div class="table-top"><h2>Student Directory</h2><div class="tools"><input class="search" placeholder="Search student, phone, course…" oninput="renderStudents(this.value)"><button class="btn outline" onclick="document.getElementById(&#39;importInput&#39;).click()">Import CSV</button><input type="file" id="importInput" accept=".csv,text/csv" hidden onchange="importStudents(event)"><button class="btn primary" onclick="openStudentModal()">＋ Add Student</button></div></div><table><thead><tr><th>Student ID</th><th>Student</th><th>Course</th><th>Fee</th><th>Paid</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody id="studentsTable"></tbody></table></div></section>
+<section class="page" id="courses"><div class="panel table-panel"><div class="table-top"><h2>Courses</h2><div class="tools"><button class="btn primary" onclick="openCourseModal()">＋ Add Course</button></div></div><table><thead><tr><th>Course</th><th>Duration</th><th>Fee</th><th>Days</th><th>Timing</th><th></th></tr></thead><tbody id="coursesTable"></tbody></table></div></section>
+<section class="page" id="deptpage"><div class="panel table-panel"><div class="table-top"><h2 id="deptTitle">ADP Students</h2><div class="tools"><input class="search" placeholder="Search student, phone, subject…" oninput="renderDeptPage(this.value)"><button class="btn outline" onclick="document.getElementById(&#39;importInput&#39;).click()">Import CSV</button><button class="btn primary" onclick="openStudentModal()">＋ Add Student</button></div></div><table><thead><tr><th>Student ID</th><th>Student</th><th>Subjects</th><th>Fee</th><th>Paid</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody id="deptTable"></tbody></table></div></section>
+<section class="page" id="subjects"><div class="panel table-panel"><div class="table-top"><h2>Subjects (ADP)</h2><div class="tools"><select class="select-sm" id="subjFilter" onchange="renderSubjects()"><option value="">All departments</option><option value="CS">ADP (CS)</option><option value="IT">ADP (IT)</option><option value="English">ADP (English)</option></select><button class="btn outline" onclick="loadDefaultSubjects(true)">Add default subjects</button><button class="btn primary" onclick="openSubjectModal()">＋ Add Subject</button></div></div><table><thead><tr><th>Subject</th><th>Department</th><th></th></tr></thead><tbody id="subjectsTable"></tbody></table></div></section>
+<section class="page" id="fees"><div class="panel table-panel"><div class="table-top"><h2>Fee Collection & Payment History</h2><div class="tools"><input class="search" placeholder="Search student/payment…" oninput="renderFees(this.value)"><button class="btn primary" onclick="openFeeModal()">＋ Receive Fee</button></div></div><table><thead><tr><th>Receipt</th><th>Student</th><th>Date</th><th>Method</th><th>Amount</th><th>Note</th><th></th></tr></thead><tbody id="feesTable"></tbody></table></div></section>
+<section class="page" id="expenses"><div class="panel table-panel"><div class="table-top"><h2>Office Expenses</h2><div class="tools"><input class="search" placeholder="Search expense/category…" oninput="renderExpenses(this.value)"><button class="btn primary" onclick="openExpenseModal()">＋ Add Expense</button></div></div><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Payment Account</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="expensesTable"></tbody></table></div></section>
+<section class="page" id="bills"><div class="panel table-panel"><div class="table-top"><h2>Recurring & Monthly Bills</h2><div class="tools"><input class="search" placeholder="Search bill…" oninput="renderBills(this.value)"><button class="btn primary" onclick="openBillModal()">＋ Add Bill</button></div></div><table><thead><tr><th>Bill</th><th>Category</th><th>Due date</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="billsTable"></tbody></table></div></section>
+<section class="page" id="income"><div class="panel table-panel"><div class="table-top"><h2>Other Income</h2><div class="tools"><input class="search" placeholder="Search income…" oninput="renderIncome(this.value)"><button class="btn primary" onclick="openIncomeModal()">＋ Add Income</button></div></div><table><thead><tr><th>Date</th><th>Source</th><th>Account</th><th>Amount</th><th>Notes</th><th></th></tr></thead><tbody id="incomeTable"></tbody></table><div class="footer-note">Student fee payments are automatically included in total income; they are not repeated here as separate income entries.</div></div></section>
+<section class="page" id="ledger"><div class="panel table-panel"><div class="table-top"><h2>Transactions Ledger</h2><div class="tools"><input class="search" placeholder="Search ledger…" oninput="renderLedger(this.value)"><button class="btn outline" onclick="exportCSV()">Export CSV</button></div></div><table><thead><tr><th>Date</th><th>Transaction</th><th>Type</th><th>Account</th><th>In</th><th>Out</th></tr></thead><tbody id="ledgerTable"></tbody></table></div></section>
+<section class="page" id="reports"><div class="cards" id="reportCards"></div><div class="panel"><div class="panel-title"><h2>Expense summary by category</h2><button class="btn outline" onclick="exportCSV()">Export Ledger CSV</button></div><div class="list" id="categoryReport"></div></div></section>
+<section class="page" id="settings"><div class="two-col"><div class="panel"><div class="panel-title"><h2>Accounts & Opening Balances</h2></div><div id="accountsForm"></div></div><div class="panel"><div class="panel-title"><h2>Data & Backup</h2><span id="cloudStatus">Not connected</span></div><p class="sub">Data is saved to Supabase cloud after login, and cached in this browser. Download backups regularly.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" onclick="backupData()">Download JSON Backup</button><button class="btn outline" onclick="document.getElementById('restoreInput').click()">Restore Backup</button><input type="file" id="restoreInput" accept="application/json" hidden onchange="restoreData(event)"><button class="btn soft" onclick="cloudSyncNow()">Sync Now</button><button class="btn outline" onclick="cloudPullNow()">Load Cloud Data</button><button class="btn danger" onclick="clearData()">Reset All Data</button></div></div></div></section>
+<div class="footer-note">Techrution Institute Management • All amounts in PKR</div></main></div>
+<div class="modal-back" id="modalBack" onclick="backdropClose(event)"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const DEFAULT_CATS=['Office Rent','Electricity Bill','Gas Bill','Internet / WiFi','Water Bill','Staff Salaries','Teacher Salaries','Marketing & Advertising','Facebook Ads','Printing & Stationery','Tea & Refreshments','Cleaning','Maintenance & Repairs','Equipment Purchase','Furniture','Software & Subscriptions','Transport','Mobile / Phone','Miscellaneous','Other'];
+function blank(){return {students:[],payments:[],expenses:[],bills:[],income:[],accounts:{Cash:0,Bank:0,Easypaisa:0,JazzCash:0},categories:DEFAULT_CATS.slice(),accountTx:[],courses:[],subjects:[]}}
+var NL=String.fromCharCode(10);
+var PROGS=['main','ads'];
+var PROGNAMES={main:'Institute',ads:'ADP Program'};
+var PROG=localStorage.getItem('techrutionERP_prog')||'main';
+if(!PROGNAMES[PROG])PROG='main';
+var DBS={main:blank(),ads:blank()};
+try{
+ var _s=JSON.parse(localStorage.getItem('techrutionERP_v2')||'null');
+ if(_s&&_s.main){DBS.main=Object.assign(blank(),_s.main);DBS.ads=Object.assign(blank(),_s.ads||{})}
+ else{var _o=JSON.parse(localStorage.getItem('techrutionERP_v1')||'null');if(_o)DBS.main=Object.assign(blank(),_o)}
+}catch(e){}
+var data=DBS[PROG];
+function setData(d){DBS[PROG]=d;data=d}
+function save(){localStorage.setItem('techrutionERP_v2',JSON.stringify(DBS));renderAll();if(window.cloudPush)window.cloudPush(false)}
+function money(n){return 'Rs. '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:0})}
+function dateNow(){return new Date().toISOString().slice(0,10)}
+var _idn=0;
+function id(prefix){_idn=(_idn+1)%1000;return prefix+'-'+Date.now().toString().slice(-7)+_idn+Math.floor(Math.random()*100)}
+function safe(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2400)}
+function due(s){return Math.max(0,Number(s.finalFee||0)-data.payments.filter(function(p){return p.studentId===s.id&&!p.reversed}).reduce(function(a,p){return a+Number(p.amount)},0))}
+function studentPaid(s){return Number(s.finalFee||0)-due(s)}
+function totalFeeIncome(){return data.payments.filter(function(p){return !p.reversed}).reduce(function(a,p){return a+Number(p.amount)},0)}
+function paidExpenses(){return data.expenses.filter(function(e){return e.status==='Paid'}).reduce(function(a,e){return a+Number(e.amount)},0)+data.bills.filter(function(b){return b.status==='Paid'}).reduce(function(a,b){return a+Number(b.amount)},0)}
+function otherIncome(){return data.income.reduce(function(a,x){return a+Number(x.amount)},0)}
+function totalIncome(){return totalFeeIncome()+otherIncome()}
+function accountBalance(name){return Number(data.accounts[name]||0)+data.accountTx.filter(function(t){return t.account===name}).reduce(function(a,t){return a+Number(t.in||0)-Number(t.out||0)},0)}
+function totalBalance(){return Object.keys(data.accounts).reduce(function(a,k){return a+accountBalance(k)},0)}
+function recordAccount(account,amt,flow,desc,date){data.accountTx.push({id:id('TX'),account:account,in:flow==='in'?Number(amt):0,out:flow==='out'?Number(amt):0,desc:desc,date:date})}
+var TITLES={deptpage:['ADP','Department students'],subjects:['Subjects','ADP subjects by department'],courses:['Courses','Course list, fees and timings'],dashboard:['Dashboard','Institute overview & financial snapshot'],students:['Admissions & Students','Student records and course fees'],fees:['Fee Collection','Payment history and receipts'],expenses:['Office Expenses','Bills, spending and receipts'],bills:['Monthly Bills','Recurring bills and payment status'],income:['Income','Non-student and additional income'],ledger:['Ledger','Cash and account transaction history'],reports:['Reports','Institute financial summary'],settings:['Settings & Backup','Accounts, data import/export']};
+function go(page){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show')});
+document.getElementById(page).classList.add('show');
+document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('active',b.dataset.page===page)});
+document.getElementById('pageTitle').textContent=TITLES[page][0];
+document.getElementById('pageSub').textContent=TITLES[page][1];renderAll()}
+document.getElementById('nav').addEventListener('click',function(e){var b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+function stat(label,val,icon,foot){foot=foot||'Updated from recorded transactions';return '<div class="stat">'+
+'<div class="stat-head">'+
+'<span>'+label+'</span>'+
+'<span class="stat-icon">'+icon+'</span>'+
+'</div>'+
+'<div class="stat-value">'+val+'</div>'+
+'<div class="stat-foot">'+foot+'</div>'+
+'</div>'}
+function sumBy(arr,m,dateKey){return arr.filter(function(x){return String(x[dateKey||'date']||'').startsWith(m)}).reduce(function(a,x){return a+Number(x.amount)},0)}
+function renderDashboard(){
+ var month=new Date().toISOString().slice(0,7);
+ var feeMonth=sumBy(data.payments.filter(function(p){return !p.reversed}),month);
+ var paidExp=data.expenses.filter(function(e){return e.status==='Paid'}),paidBills=data.bills.filter(function(b){return b.status==='Paid'});
+ var expenseMonth=sumBy(paidExp,month)+sumBy(paidBills,month);
+ var unpaidBills=data.bills.filter(function(b){return b.status!=='Paid'}).reduce(function(a,b){return a+Number(b.amount)},0);
+ var outstanding=data.students.reduce(function(a,s){return a+due(s)},0);
+ document.getElementById('dashCards').innerHTML=stat('Active Students',data.students.filter(function(s){return s.status==='Active'}).length,'♙',data.students.length+' total records')+stat('Fees Received (Month)',money(feeMonth),'▣','This month')+stat('Student Fee Dues',money(outstanding),'◷','Remaining fee balances')+stat('Expenses (Month)',money(expenseMonth),'↗','Paid bills and expenses')+stat('Total Income',money(totalIncome()),'↙','Fees + additional income')+stat('Net Cash / Accounts',money(totalBalance()),'◉','Opening balances + transactions')+stat('Unpaid Bills',money(unpaidBills),'▤','Bills still unpaid')+stat('Admissions This Month',data.students.filter(function(s){return s.admissionDate&&String(s.admissionDate).startsWith(month)}).length,'＋','New enrollments');
+ var bars=document.getElementById('chart');bars.innerHTML='';var months=[];
+ for(var i=5;i>=0;i--){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push(d.toISOString().slice(0,7))}
+ var inc=months.map(function(m){return sumBy(data.payments.filter(function(p){return !p.reversed}),m)+sumBy(data.income,m)});
+ var exp=months.map(function(m){return sumBy(paidExp,m)+sumBy(paidBills,m)});
+ var max=Math.max.apply(null,inc.concat(exp).concat([1]));
+ months.forEach(function(m,i){bars.insertAdjacentHTML('beforeend','<div class="bar-group">'+
+'<div class="bar" title="Income '+money(inc[i])+'" style="height:'+Math.max(3,inc[i]/max*100)+'%">'+
+'</div>'+
+'<div class="bar exp" title="Expense '+money(exp[i])+'" style="height:'+Math.max(3,exp[i]/max*100)+'%">'+
+'</div>'+
+'<small>'+m.slice(5)+'</small>'+
+'</div>')});
+ var owes=data.students.filter(function(s){return due(s)>0}).sort(function(a,b){return due(b)-due(a)}).slice(0,5);
+ document.getElementById('dueCount').textContent=owes.length+' students';
+ document.getElementById('dueList').innerHTML=owes.length?owes.map(function(s){return '<div class="list-row">'+
+'<div class="row-left">'+
+'<div class="bubble">♙</div>'+
+'<div>'+
+'<div class="row-title">'+safe(s.name)+'</div>'+
+'<div class="row-meta">'+safe(s.course||'Course')+' • '+safe(s.studentId)+'</div>'+
+'</div>'+
+'</div>'+
+'<div class="row-amount" style="color:var(--amber)">'+money(due(s))+'</div>'+
+'</div>'}).join(''):'<div class="empty">No pending student fees 🎉</div>';
+ var rp=data.payments.filter(function(p){return !p.reversed}).slice(-5).reverse();
+ document.getElementById('recentPayments').innerHTML=rp.length?rp.map(function(p){var s=data.students.find(function(x){return x.id===p.studentId});return '<div class="list-row">'+
+'<div class="row-left">'+
+'<div class="bubble">▣</div>'+
+'<div>'+
+'<div class="row-title">'+safe(s?s.name:'Deleted student')+'</div>'+
+'<div class="row-meta">'+safe(p.date)+' • '+safe(p.method)+'</div>'+
+'</div>'+
+'</div>'+
+'<div class="row-amount" style="color:var(--green)">+ '+money(p.amount)+'</div>'+
+'</div>'}).join(''):'<div class="empty">No payments yet</div>';
+ var re=data.expenses.slice(-5).reverse();
+ document.getElementById('recentExpenses').innerHTML=re.length?re.map(function(e){return '<div class="list-row">'+
+'<div class="row-left">'+
+'<div class="bubble">↗</div>'+
+'<div>'+
+'<div class="row-title">'+safe(e.title)+'</div>'+
+'<div class="row-meta">'+safe(e.category)+' • '+safe(e.date)+'</div>'+
+'</div>'+
+'</div>'+
+'<div class="row-amount" style="color:var(--red)">− '+money(e.amount)+'</div>'+
+'</div>'}).join(''):'<div class="empty">No expenses added</div>'}
+function renderStudents(q){q=(q||'').toLowerCase();var arr=data.students.filter(function(s){return [s.name,s.studentId,s.phone,s.course].join(' ').toLowerCase().includes(q)});
+ document.getElementById('studentsTable').innerHTML=arr.length?arr.map(function(s){return '<tr>'+
+'<td>'+
+'<b>'+safe(s.studentId)+'</b>'+
+'</td>'+
+'<td>'+safe(s.name)+'<div class="row-meta">'+safe(s.phone||'—')+'</div>'+
+'</td>'+
+'<td>'+safe(s.course||'—')+'</td>'+
+'<td>'+money(s.finalFee)+'</td>'+
+'<td style="color:var(--green)">'+money(studentPaid(s))+'</td>'+
+'<td style="color:var(--amber)">'+money(due(s))+'</td>'+
+'<td>'+
+'<span class="pill '+(s.status==='Active'?'activepill':'pending')+'">'+safe(s.status)+'</span>'+
+'</td>'+
+'<td class="actions-cell">'+
+'<button class="btn soft" onclick="openFeeModal(&#39;'+s.id+'&#39;)">Fee</button>'+
+'<button class="btn outline" onclick="studentDetails(&#39;'+s.id+'&#39;)">View</button>'+
+'</td>'+
+'</tr>'}).join(''):'<tr>'+
+'<td colspan="8">'+
+'<div class="empty">No students found. Add first admission to get started.</div>'+
+'</td>'+
+'</tr>'}
+function renderFees(q){q=(q||'').toLowerCase();var arr=data.payments.slice().reverse().filter(function(p){var s=data.students.find(function(s){return s.id===p.studentId});return [p.receipt,p.date,p.method,p.note,s&&s.name,s&&s.studentId].join(' ').toLowerCase().includes(q)});
+ document.getElementById('feesTable').innerHTML=arr.length?arr.map(function(p){var s=data.students.find(function(s){return s.id===p.studentId});return '<tr>'+
+'<td>'+
+'<b>'+safe(p.receipt)+'</b>'+
+'</td>'+
+'<td>'+safe(s?s.name:'Student removed')+'</td>'+
+'<td>'+safe(p.date)+'</td>'+
+'<td>'+safe(p.method)+'</td>'+
+'<td style="color:var(--green)">'+
+'<b>'+money(p.amount)+'</b>'+
+'</td>'+
+'<td>'+safe(p.note||'—')+'</td>'+
+'<td>'+
+'<button class="btn outline" onclick="printReceipt(&#39;'+p.id+'&#39;)">Receipt</button>'+
+'</td>'+
+'</tr>'}).join(''):'<tr>'+
+'<td colspan="7">'+
+'<div class="empty">No fee payments recorded</div>'+
+'</td>'+
+'</tr>'}
+function renderExpenses(q){q=(q||'').toLowerCase();var arr=data.expenses.slice().reverse().filter(function(e){return [e.title,e.category,e.date,e.vendor,e.account].join(' ').toLowerCase().includes(q)});
+ document.getElementById('expensesTable').innerHTML=arr.length?arr.map(function(e){return '<tr>'+
+'<td>'+safe(e.date)+'</td>'+
+'<td>'+
+'<b>'+safe(e.title)+'</b>'+
+'<div class="row-meta">'+safe(e.vendor||'')+'</div>'+
+'</td>'+
+'<td>'+safe(e.category)+'</td>'+
+'<td>'+safe(e.account)+'</td>'+
+'<td>'+
+'<b>'+money(e.amount)+'</b>'+
+'</td>'+
+'<td>'+
+'<span class="pill '+(e.status==='Paid'?'paid':'pending')+'">'+safe(e.status)+'</span>'+
+'</td>'+
+'<td>'+(e.status==='Unpaid'?'<button class="btn soft" onclick="markExpensePaid(&#39;'+e.id+'&#39;)">Mark paid</button>':'')+'</td>'+
+'</tr>'}).join(''):'<tr>'+
+'<td colspan="7">'+
+'<div class="empty">No expenses recorded</div>'+
+'</td>'+
+'</tr>'}
+function renderBills(q){q=(q||'').toLowerCase();var arr=data.bills.slice().reverse().filter(function(b){return [b.title,b.category,b.date,b.dueDate].join(' ').toLowerCase().includes(q)});
+ document.getElementById('billsTable').innerHTML=arr.length?arr.map(function(b){return '<tr>'+
+'<td>'+
+'<b>'+safe(b.title)+'</b>'+
+'</td>'+
+'<td>'+safe(b.category)+'</td>'+
+'<td>'+safe(b.dueDate||b.date)+'</td>'+
+'<td>'+money(b.amount)+'</td>'+
+'<td>'+
+'<span class="pill '+(b.status==='Paid'?'paid':b.status==='Overdue'?'overdue':'pending')+'">'+safe(b.status)+'</span>'+
+'</td>'+
+'<td>'+(b.status!=='Paid'?'<button class="btn soft" onclick="markBillPaid(&#39;'+b.id+'&#39;)">Pay bill</button>':'')+'</td>'+
+'</tr>'}).join(''):'<tr>'+
+'<td colspan="6">'+
+'<div class="empty">No bills saved yet</div>'+
+'</td>'+
+'</tr>'}
+function renderIncome(q){q=(q||'').toLowerCase();var arr=data.income.slice().reverse().filter(function(x){return [x.title,x.category,x.date,x.account,x.note].join(' ').toLowerCase().includes(q)});
+ document.getElementById('incomeTable').innerHTML=arr.length?arr.map(function(x){return '<tr>'+
+'<td>'+safe(x.date)+'</td>'+
+'<td>'+safe(x.title)+'<div class="row-meta">'+safe(x.category)+'</div>'+
+'</td>'+
+'<td>'+safe(x.account)+'</td>'+
+'<td style="color:var(--green)">'+
+'<b>'+money(x.amount)+'</b>'+
+'</td>'+
+'<td>'+safe(x.note||'—')+'</td>'+
+'<td>'+
+'</td>'+
+'</tr>'}).join(''):'<tr>'+
+'<td colspan="6">'+
+'<div class="empty">No other income recorded</div>'+
+'</td>'+
+'</tr>'}
+function renderLedger(q){q=(q||'').toLowerCase();var tx=[];
+ data.payments.filter(function(p){return !p.reversed}).forEach(function(p){var s=data.students.find(function(s){return s.id===p.studentId});tx.push({date:p.date||'',desc:'Student Fee — '+(s?s.name:'Student'),type:'Income',account:p.account,in:p.amount,out:0})});
+ data.income.forEach(function(i){tx.push({date:i.date||'',desc:i.title,type:'Income',account:i.account,in:i.amount,out:0})});
+ data.expenses.filter(function(e){return e.status==='Paid'}).forEach(function(e){tx.push({date:e.date||'',desc:e.title,type:'Expense',account:e.account,in:0,out:e.amount})});
+ data.bills.filter(function(b){return b.status==='Paid'}).forEach(function(b){tx.push({date:b.date||'',desc:b.title,type:'Bill paid',account:b.account||'Cash',in:0,out:b.amount})});
+ tx.sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+ tx=tx.filter(function(t){return [t.date,t.desc,t.type,t.account].join(' ').toLowerCase().includes(q)});
+ document.getElementById('ledgerTable').innerHTML=tx.length?tx.map(function(t){return '<tr>'+
+'<td>'+safe(t.date)+'</td>'+
+'<td>'+safe(t.desc)+'</td>'+
+'<td>'+safe(t.type)+'</td>'+
+'<td>'+safe(t.account)+'</td>'+
+'<td style="color:var(--green)">'+(t.in?money(t.in):'—')+'</td>'+
+'<td style="color:var(--red)">'+(t.out?money(t.out):'—')+'</td>'+
+'</tr>'}).join(''):'<tr>'+
+'<td colspan="6">'+
+'<div class="empty">No transactions found</div>'+
+'</td>'+
+'</tr>'}
+function renderReports(){var expBy={};data.expenses.filter(function(e){return e.status==='Paid'}).forEach(function(e){expBy[e.category]=(expBy[e.category]||0)+Number(e.amount)});data.bills.filter(function(b){return b.status==='Paid'}).forEach(function(b){expBy[b.category]=(expBy[b.category]||0)+Number(b.amount)});
+ var sorted=Object.entries(expBy).sort(function(a,b){return b[1]-a[1]});
+ document.getElementById('reportCards').innerHTML=stat('Total Admissions',data.students.length,'♙')+stat('Fees Received',money(totalFeeIncome()),'▣')+stat('Other Income',money(otherIncome()),'↙')+stat('Paid Expenses',money(paidExpenses()),'↗');
+ document.getElementById('categoryReport').innerHTML=sorted.length?sorted.map(function(r){return '<div class="list-row">'+
+'<div class="row-left">'+
+'<div class="bubble">↗</div>'+
+'<div class="row-title">'+safe(r[0])+'</div>'+
+'</div>'+
+'<div class="row-amount">'+money(r[1])+'</div>'+
+'</div>'}).join(''):'<div class="empty">Expenses will appear here once recorded</div>'}
+function renderAccounts(){var names=Object.keys(data.accounts);document.getElementById('accountsForm').innerHTML=names.map(function(n){return '<div class="list-row">'+
+'<div>'+
+'<div class="row-title">'+safe(n)+'</div>'+
+'<div class="row-meta">Current balance</div>'+
+'</div>'+
+'<div>'+
+'<b>'+money(accountBalance(n))+'</b>'+
+'</div>'+
+'</div>'}).join('')+'<form class="form-grid" onsubmit="addAccount(event)">'+
+'<div class="field">'+
+'<label>New account name</label>'+
+'<input name="name" required placeholder="e.g. Meezan Bank">'+
+'</div>'+
+'<div class="field">'+
+'<label>Opening balance (PKR)</label>'+
+'<input name="amount" type="number" min="0" value="0">'+
+'</div>'+
+'<div class="full">'+
+'<button class="btn primary">＋ Add account</button>'+
+'</div>'+
+'</form>'}
+function renderAll(){renderDashboard();renderStudents();renderFees();renderExpenses();renderBills();renderIncome();renderLedger();renderReports();renderAccounts()}
+function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBack').classList.add('open')}
+function closeModal(){document.getElementById('modalBack').classList.remove('open')}
+function backdropClose(e){if(e.target.id==='modalBack')closeModal()}
+function accOpts(sel){return Object.keys(data.accounts).map(function(a){return '<option'+(a===sel?' selected':'')+'>'+safe(a)+'</option>'}).join('')}
+function catOpts(){return (data.categories&&data.categories.length?data.categories:DEFAULT_CATS).map(function(c){return '<option>'+safe(c)+'</option>'}).join('')}
+function openStudentModal(){openModal('New Student Admission','<form class="form-grid" onsubmit="saveStudent(event)">'+
+'<div class="field">'+
+'<label>Student full name *</label>'+
+'<input name="name" required>'+
+'</div>'+
+'<div class="field">'+
+'<label>Father name</label>'+
+'<input name="father">'+
+'</div>'+
+'<div class="field">'+
+'<label>Phone / WhatsApp</label>'+
+'<input name="phone">'+
+'</div>'+
+'<div class="field">'+
+'<label>Email</label>'+
+'<input name="email" type="email">'+
+'</div>'+
+'<div class="field">'+
+'<label>Course *</label>'+
+'<input name="course" required placeholder="e.g. Full Stack Development">'+
+'</div>'+
+'<div class="field">'+
+'<label>Course duration</label>'+
+'<input name="duration" placeholder="e.g. 3 months">'+
+'</div>'+
+'<div class="field">'+
+'<label>Total course fee (PKR) *</label>'+
+'<input name="fee" type="number" min="0" required>'+
+'</div>'+
+'<div class="field">'+
+'<label>Discount (PKR)</label>'+
+'<input name="discount" type="number" min="0" value="0">'+
+'</div>'+
+'<div class="field">'+
+'<label>Admission date</label>'+
+'<input name="date" type="date" value="'+dateNow()+'">'+
+'</div>'+
+'<div class="field">'+
+'<label>Status</label>'+
+'<select name="status">'+
+'<option>Active</option>'+
+'<option>Completed</option>'+
+'<option>Dropped</option>'+
+'<option>Suspended</option>'+
+'</select>'+
+'</div>'+
+'<div class="field full">'+
+'<label>Address / Notes</label>'+
+'<textarea name="notes">'+
+'</textarea>'+
+'</div>'+
+'<div class="modal-actions full">'+
+'<button type="button" class="btn outline" onclick="closeModal()">Cancel</button>'+
+'<button class="btn primary">Save admission</button>'+
+'</div>'+
+'</form>')}
+function saveStudent(e){e.preventDefault();var f=new FormData(e.target),fee=Number(f.get('fee')),discount=Math.min(fee,Number(f.get('discount')||0));
+ var s={id:id('ST'),studentId:'TIT-'+(1000+data.students.length+1),name:f.get('name'),father:f.get('father'),phone:f.get('phone'),email:f.get('email'),course:f.get('course'),duration:f.get('duration'),fee:fee,discount:discount,finalFee:fee-discount,admissionDate:f.get('date')||dateNow(),status:f.get('status'),notes:f.get('notes')};
+ data.students.push(s);save();closeModal();toast('Admission saved');openStudentAdmissionActions(s.id)}
+function openStudentAdmissionActions(studentId){var s=data.students.find(function(x){return x.id===studentId});if(!s)return;
+ openModal('Admission Saved — '+s.studentId,'<div class="panel" style="box-shadow:none">'+
+'<h3 style="margin-top:0">'+safe(s.name)+' successfully admitted</h3>'+
+'<p class="sub">Course: '+safe(s.course)+' · Final fee: '+money(s.finalFee)+'</p>'+
+'<p class="sub">Remaining balance: '+money(due(s))+'</p>'+
+'<div class="voucher-actions">'+
+'<button class="btn outline" onclick="downloadAdmissionForm(&#39;'+s.id+'&#39;)">Admission Form PDF</button>'+
+'<button class="btn primary" onclick="downloadFeeVoucher(&#39;'+s.id+'&#39;)">Download Fee Voucher PDF</button>'+
+'<button class="btn soft" onclick="whatsappVoucher(&#39;'+s.id+'&#39;)">WhatsApp Voucher</button>'+
+'</div>'+
+'<p class="footer-note">PDF will download first. WhatsApp opens with a message; attach the downloaded PDF in the chat to send it.</p>'+
+'</div>')}
+function pdfDoc(){if(!(window.jspdf&&window.jspdf.jsPDF)){alert('PDF library could not load. Connect to internet and reload, then try again.');return null}return new window.jspdf.jsPDF()}
+function downloadFeeVoucher(studentId){var s=data.students.find(function(x){return x.id===studentId});if(!s)return;var doc=pdfDoc();if(!doc)return;var paid=studentPaid(s),remaining=due(s);
+ doc.setFillColor(11,136,209);doc.rect(0,0,210,34,'F');doc.setTextColor(255,255,255);doc.setFontSize(20);doc.text('TECHRUTION INSTITUTE',15,15);doc.setFontSize(11);doc.text('STUDENT FEE VOUCHER',15,25);
+ doc.setTextColor(54,52,53);doc.setFontSize(12);doc.text('Voucher No: '+id('FV'),15,48);doc.text('Date: '+dateNow(),15,58);doc.setFontSize(11);
+ doc.text('Student ID: '+s.studentId,15,73);doc.text('Student Name: '+s.name,15,83);doc.text('Father Name: '+(s.father||'-'),15,93);doc.text('Course: '+s.course,15,103);doc.text('Phone/WhatsApp: '+(s.phone||'-'),15,113);
+ doc.setDrawColor(220,226,233);doc.line(15,123,195,123);doc.setFontSize(12);doc.text('Fee Details',15,135);
+ doc.text('Total course fee',15,148);doc.text('Discount',15,158);doc.text('Net fee payable',15,168);doc.text('Amount paid to date',15,178);doc.text('Remaining balance',15,188);
+ doc.setFont('helvetica','bold');doc.text(money(s.fee),195,148,{align:'right'});doc.text(money(s.discount),195,158,{align:'right'});doc.text(money(s.finalFee),195,168,{align:'right'});doc.text(money(paid),195,178,{align:'right'});
+ doc.setTextColor(190,120,0);doc.text(money(remaining),195,188,{align:'right'});doc.setTextColor(54,52,53);doc.setFont('helvetica','normal');doc.line(15,200,195,200);doc.setFontSize(10);
+ doc.text('Please keep this voucher for your records.',15,212);doc.text('Techrution Institute - Admissions & Accounts',15,222);
+ doc.save('Techrution-Fee-Voucher-'+s.studentId+'.pdf');toast('Fee voucher PDF downloaded')}
+function downloadAdmissionForm(studentId){var s=data.students.find(function(x){return x.id===studentId});if(!s)return;var doc=pdfDoc();if(!doc)return;
+ doc.setFillColor(11,136,209);doc.rect(0,0,210,32,'F');doc.setTextColor(255,255,255);doc.setFontSize(18);doc.text('TECHRUTION INSTITUTE',15,14);doc.setFontSize(11);doc.text('ADMISSION FORM',15,24);doc.setTextColor(54,52,53);
+ var y=48;[['Student ID',s.studentId],['Full Name',s.name],['Father Name',s.father||'-'],['Phone / WhatsApp',s.phone||'-'],['Email',s.email||'-'],['Course',s.course],['Duration',s.duration||'-'],['Total Fee',money(s.fee)],['Discount',money(s.discount)],['Net Fee',money(s.finalFee)],['Admission Date',s.admissionDate],['Status',s.status],['Address / Notes',s.notes||'-']].forEach(function(r){doc.setFont('helvetica','bold');doc.text(r[0]+':',15,y);doc.setFont('helvetica','normal');doc.text(String(r[1]),75,y);y+=12;if(y>270){doc.addPage();y=20}});
+ doc.save('Techrution-Admission-'+s.studentId+'.pdf');toast('Admission form PDF downloaded')}
+function whatsappVoucher(studentId){var s=data.students.find(function(x){return x.id===studentId});if(!s)return;var phone=(s.phone||'').replace(/[^0-9]/g,'');if(!phone){alert('Student WhatsApp number admission form mein add nahi hai.');return}if(phone.startsWith('0'))phone='92'+phone.slice(1);
+ var message='Assalam-o-Alaikum '+s.name+','+NL+'Your admission at Techrution Institute has been recorded.'+NL+'Course: '+s.course+''+NL+'Total fee: '+money(s.finalFee)+''+NL+'Paid: '+money(studentPaid(s))+''+NL+'Remaining: '+money(due(s))+''+NL+'Please find your fee voucher PDF attached.';
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');toast('WhatsApp opened — attach the downloaded voucher PDF')}
+function studentOptions(selected){return data.students.map(function(s){return '<option value="'+s.id+'"'+(s.id===selected?' selected':'')+'>'+safe(s.studentId)+' — '+safe(s.name)+' (Due '+money(due(s))+')</option>'}).join('')}
+function openFeeModal(studentId){openModal('Receive Student Fee','<form class="form-grid" onsubmit="saveFee(event)">'+
+'<div class="field full">'+
+'<label>Student *</label>'+
+'<select name="student" required>'+
+'<option value="">Select student</option>'+studentOptions(studentId||'')+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Amount received (PKR) *</label>'+
+'<input name="amount" type="number" min="1" required>'+
+'</div>'+
+'<div class="field">'+
+'<label>Payment date</label>'+
+'<input name="date" type="date" value="'+dateNow()+'">'+
+'</div>'+
+'<div class="field">'+
+'<label>Payment method</label>'+
+'<select name="method">'+
+'<option>Cash</option>'+
+'<option>Bank</option>'+
+'<option>Easypaisa</option>'+
+'<option>JazzCash</option>'+
+'<option>Other</option>'+
+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Receive into account</label>'+
+'<select name="account">'+accOpts()+'</select>'+
+'</div>'+
+'<div class="field full">'+
+'<label>Note / installment</label>'+
+'<input name="note" placeholder="Optional">'+
+'</div>'+
+'<div class="modal-actions full">'+
+'<button type="button" class="btn outline" onclick="closeModal()">Cancel</button>'+
+'<button class="btn primary">Record payment</button>'+
+'</div>'+
+'</form>')}
+function saveFee(e){e.preventDefault();var f=new FormData(e.target),s=data.students.find(function(s){return s.id===f.get('student')}),amount=Number(f.get('amount'));if(!s)return;
+ if(amount>due(s)){if(!confirm('Payment is higher than the current student due. Record this payment anyway?'))return}
+ var p={id:id('PAY'),receipt:id('REC'),studentId:s.id,amount:amount,date:f.get('date')||dateNow(),method:f.get('method'),account:f.get('account'),note:f.get('note')};
+ data.payments.push(p);recordAccount(p.account,amount,'in','Fee payment '+p.receipt,p.date);save();closeModal();toast('Fee payment recorded • '+p.receipt)}
+function openExpenseModal(){openModal('Add Office Expense','<form class="form-grid" onsubmit="saveExpense(event)">'+
+'<div class="field">'+
+'<label>Expense title *</label>'+
+'<input name="title" required placeholder="Electricity bill">'+
+'</div>'+
+'<div class="field">'+
+'<label>Category *</label>'+
+'<select name="category">'+catOpts()+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Amount (PKR) *</label>'+
+'<input name="amount" type="number" min="1" required>'+
+'</div>'+
+'<div class="field">'+
+'<label>Date</label>'+
+'<input name="date" type="date" value="'+dateNow()+'">'+
+'</div>'+
+'<div class="field">'+
+'<label>Status</label>'+
+'<select name="status">'+
+'<option>Paid</option>'+
+'<option>Unpaid</option>'+
+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Payment account</label>'+
+'<select name="account">'+accOpts()+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Vendor / Paid by</label>'+
+'<input name="vendor">'+
+'</div>'+
+'<div class="field full">'+
+'<label>Notes</label>'+
+'<textarea name="note">'+
+'</textarea>'+
+'</div>'+
+'<div class="modal-actions full">'+
+'<button type="button" class="btn outline" onclick="closeModal()">Cancel</button>'+
+'<button class="btn primary">Save expense</button>'+
+'</div>'+
+'</form>')}
+function saveExpense(e){e.preventDefault();var f=new FormData(e.target),x={id:id('EXP'),title:f.get('title'),category:f.get('category'),amount:Number(f.get('amount')),date:f.get('date')||dateNow(),status:f.get('status'),account:f.get('account'),vendor:f.get('vendor'),note:f.get('note')};
+ data.expenses.push(x);if(x.status==='Paid')recordAccount(x.account,x.amount,'out',x.title,x.date);save();closeModal();toast('Expense saved')}
+function markExpensePaid(expId){var x=data.expenses.find(function(e){return e.id===expId});if(!x)return;openModal('Mark Expense Paid','<form onsubmit="confirmExpensePaid(event,&#39;'+expId+'&#39;)">'+
+'<div class="field">'+
+'<label>Payment account</label>'+
+'<select name="account">'+accOpts(x.account)+'</select>'+
+'</div>'+
+'<div class="modal-actions">'+
+'<button type="button" class="btn outline" onclick="closeModal()">Cancel</button>'+
+'<button class="btn primary">Confirm payment</button>'+
+'</div>'+
+'</form>')}
+function confirmExpensePaid(e,expId){e.preventDefault();var x=data.expenses.find(function(e){return e.id===expId}),f=new FormData(e.target);if(x&&x.status!=='Paid'){x.status='Paid';x.account=f.get('account');recordAccount(x.account,x.amount,'out',x.title,dateNow());save();closeModal();toast('Expense marked paid')}}
+function openBillModal(){openModal('Add Monthly Bill','<form class="form-grid" onsubmit="saveBill(event)">'+
+'<div class="field">'+
+'<label>Bill name *</label>'+
+'<input name="title" required placeholder="Monthly office rent">'+
+'</div>'+
+'<div class="field">'+
+'<label>Category</label>'+
+'<select name="category">'+catOpts()+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Expected / Actual amount *</label>'+
+'<input name="amount" type="number" min="1" required>'+
+'</div>'+
+'<div class="field">'+
+'<label>Due date</label>'+
+'<input name="due" type="date">'+
+'</div>'+
+'<div class="field">'+
+'<label>Billing frequency</label>'+
+'<select name="frequency">'+
+'<option>One-time</option>'+
+'<option>Monthly</option>'+
+'<option>Quarterly</option>'+
+'<option>Yearly</option>'+
+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Status</label>'+
+'<select name="status">'+
+'<option>Unpaid</option>'+
+'<option>Paid</option>'+
+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Account (if paid)</label>'+
+'<select name="account">'+accOpts()+'</select>'+
+'</div>'+
+'<div class="field full">'+
+'<label>Notes</label>'+
+'<textarea name="note">'+
+'</textarea>'+
+'</div>'+
+'<div class="modal-actions full">'+
+'<button type="button" class="btn outline" onclick="closeModal()">Cancel</button>'+
+'<button class="btn primary">Save bill</button>'+
+'</div>'+
+'</form>')}
+function saveBill(e){e.preventDefault();var f=new FormData(e.target),b={id:id('BILL'),title:f.get('title'),category:f.get('category'),amount:Number(f.get('amount')),dueDate:f.get('due'),date:f.get('due')||dateNow(),frequency:f.get('frequency'),status:f.get('status'),account:f.get('account'),note:f.get('note')};
+ data.bills.push(b);if(b.status==='Paid')recordAccount(b.account,b.amount,'out',b.title,b.date);save();closeModal();toast('Bill saved')}
+function markBillPaid(billId){var b=data.bills.find(function(b){return b.id===billId});if(!b)return;openModal('Pay Bill','<form onsubmit="confirmBillPaid(event,&#39;'+billId+'&#39;)">'+
+'<div class="field">'+
+'<label>Payment account</label>'+
+'<select name="account">'+accOpts(b.account)+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Payment date</label>'+
+'<input name="date" type="date" value="'+dateNow()+'">'+
+'</div>'+
+'<div class="modal-actions">'+
+'<button type="button" class="btn outline" onclick="closeModal()">Cancel</button>'+
+'<button class="btn primary">Confirm payment</button>'+
+'</div>'+
+'</form>')}
+function confirmBillPaid(e,billId){e.preventDefault();var b=data.bills.find(function(b){return b.id===billId}),f=new FormData(e.target);if(b&&b.status!=='Paid'){b.status='Paid';b.account=f.get('account');b.date=f.get('date')||dateNow();recordAccount(b.account,b.amount,'out',b.title,b.date);save();closeModal();toast('Bill paid & account updated')}}
+function openIncomeModal(){openModal('Add Other Income','<form class="form-grid" onsubmit="saveIncome(event)">'+
+'<div class="field">'+
+'<label>Income source *</label>'+
+'<input name="title" required placeholder="Workshop fee">'+
+'</div>'+
+'<div class="field">'+
+'<label>Category</label>'+
+'<select name="category">'+
+'<option>Workshop Fees</option>'+
+'<option>Seminar Fees</option>'+
+'<option>Registration Fees</option>'+
+'<option>Certificate Fees</option>'+
+'<option>Other Income</option>'+
+'</select>'+
+'</div>'+
+'<div class="field">'+
+'<label>Amount (PKR) *</label>'+
+'<input name="amount" type="number" min="1" required>'+
+'</div>'+
+'<div class="field">'+
+'<label>Date</label>'+
+'<input name="date" type="date" value="'+dateNow()+'">'+
+'</div>'+
+'<div class="field">'+
+'<label>Received account</label>'+
+'<select name="account">'+accOpts()+'</select>'+
+'</div>'+
+'<div class="field full">'+
+'<label>Notes</label>'+
+'<textarea name="note">'+
+'</textarea>'+
+'</div>'+
+'<div class="modal-actions full">'+
+'<button type="button" class="btn outline" onclick="closeModal()">Cancel</button>'+
+'<button class="btn primary">Save income</button>'+
+'</div>'+
+'</form>')}
+function saveIncome(e){e.preventDefault();var f=new FormData(e.target),i={id:id('INC'),title:f.get('title'),category:f.get('category'),amount:Number(f.get('amount')),date:f.get('date')||dateNow(),account:f.get('account'),note:f.get('note')};data.income.push(i);recordAccount(i.account,i.amount,'in',i.title,i.date);save();closeModal();toast('Income saved')}
+function studentDetails(studentId){var s=data.students.find(function(s){return s.id===studentId});if(!s)return;var payments=data.payments.filter(function(p){return p.studentId===s.id&&!p.reversed});
+ openModal('Student profile','<div class="two-col">'+
+'<div>'+
+'<p class="mini">Student ID</p>'+
+'<b>'+safe(s.studentId)+'</b>'+
+'<p class="mini">Student</p>'+
+'<b>'+safe(s.name)+'</b>'+
+'<p class="mini">Father</p>'+safe(s.father||'—')+'<p class="mini">Phone</p>'+safe(s.phone||'—')+'<p class="mini">Course</p>'+safe(s.course)+'</div>'+
+'<div>'+
+'<p class="mini">Final fee</p>'+
+'<h3>'+money(s.finalFee)+'</h3>'+
+'<p class="mini">Paid</p>'+
+'<b style="color:var(--green)">'+money(studentPaid(s))+'</b>'+
+'<p class="mini">Remaining due</p>'+
+'<b style="color:var(--amber)">'+money(due(s))+'</b>'+
+'<p class="mini">Admission date</p>'+safe(s.admissionDate)+'</div>'+
+'</div>'+
+'<hr>'+
+'<h3>Payment history</h3>'+(payments.length?payments.map(function(p){return '<div class="list-row">'+
+'<div>'+safe(p.date)+' • '+safe(p.method)+'</div>'+
+'<b>'+money(p.amount)+'</b>'+
+'</div>'}).join(''):'<p class="mini">No payments received yet</p>')+'<div class="modal-actions">'+
+'<button class="btn soft" onclick="closeModal();openFeeModal(&#39;'+s.id+'&#39;)">Receive Fee</button>'+
+'<button class="btn outline" onclick="closeModal()">Close</button>'+
+'</div>')}
+function printReceipt(paymentId){var p=data.payments.find(function(p){return p.id===paymentId}),s=p&&data.students.find(function(s){return s.id===p.studentId});if(!p||!s)return;var w=window.open('','_blank','width=620,height=700');
+ w.document.write('<html>'+
+'<head>'+
+'<title>Fee Receipt</title>'+
+'<style>body{font-family:Arial;padding:30px;color:#333}.head{text-align:center;border-bottom:2px solid #0b88d1;padding-bottom:15px}table{width:100%;margin-top:30px;border-collapse:collapse}td{padding:12px;border-bottom:1px solid #ddd}h1{color:#0b88d1}</style>'+
+'</head>'+
+'<body onload="window.print()">'+
+'<div class="head">'+
+'<h1>TECHRUTION INSTITUTE</h1>'+
+'<p>Fee Payment Receipt</p>'+
+'</div>'+
+'<p>Receipt No: <b>'+safe(p.receipt)+'</b>'+
+'</p>'+
+'<p>Date: '+safe(p.date)+'</p>'+
+'<p>Student: <b>'+safe(s.name)+'</b> ('+safe(s.studentId)+')</p>'+
+'<p>Course: '+safe(s.course)+'</p>'+
+'<table>'+
+'<tr>'+
+'<td>Total Course Fee</td>'+
+'<td>'+money(s.finalFee)+'</td>'+
+'</tr>'+
+'<tr>'+
+'<td>Amount Paid Now</td>'+
+'<td>'+
+'<b>'+money(p.amount)+'</b>'+
+'</td>'+
+'</tr>'+
+'<tr>'+
+'<td>Total Paid To Date</td>'+
+'<td>'+money(studentPaid(s))+'</td>'+
+'</tr>'+
+'<tr>'+
+'<td>Remaining Fee</td>'+
+'<td>'+money(due(s))+'</td>'+
+'</tr>'+
+'<tr>'+
+'<td>Payment Method</td>'+
+'<td>'+safe(p.method)+'</td>'+
+'</tr>'+
+'</table>'+
+'<p style="margin-top:60px">Received By: ____________________</p>'+
+'<p>Thank you for choosing Techrution Institute.</p>'+
+'</bo'+'dy>'+
+'</html>');w.document.close()}
+function addAccount(e){e.preventDefault();var f=new FormData(e.target),name=String(f.get('name')).trim();if(!name||data.accounts[name]!==undefined)return toast('Account exists or name is invalid');data.accounts[name]=Number(f.get('amount')||0);save();toast('Account added')}
+function backupData(){var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='techrution-erp-backup-'+dateNow()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup downloaded')}
+function restoreData(e){var file=e.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var incoming=JSON.parse(reader.result);if(!incoming.students||!incoming.payments||!incoming.accounts)throw Error();if(confirm('Restore backup? This will replace current records.')){data=Object.assign(blank(),incoming);save();toast('Backup restored')}}catch(x){toast('Invalid backup file')}e.target.value=''};reader.readAsText(file)}
+function clearData(){if(confirm('Are you sure? This deletes all records (also from cloud). Download a backup first.')){data=blank();save();toast('All data reset')}}
+function exportCSV(){var rows=[['Date','Description','Type','Account','Income','Expense']];data.payments.filter(function(p){return !p.reversed}).forEach(function(p){rows.push([p.date,'Student fee payment','Income',p.account,p.amount,0])});data.income.forEach(function(i){rows.push([i.date,i.title,'Income',i.account,i.amount,0])});data.expenses.filter(function(e){return e.status==='Paid'}).forEach(function(e){rows.push([e.date,e.title,'Expense',e.account,0,e.amount])});data.bills.filter(function(b){return b.status==='Paid'}).forEach(function(b){rows.push([b.date,b.title,'Bill',b.account,0,b.amount])});
+ var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'}).join(',')}).join(''+NL+''),blob=new Blob([csv],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='techrution-ledger-'+dateNow()+'.csv';a.click();URL.revokeObjectURL(a.href);toast('CSV exported')}
+
+/* ===== Courses, programs, import (added) ===== */
+function renderAll(){renderDashboard();renderStudents();renderFees();renderExpenses();renderBills();renderIncome();renderLedger();renderReports();renderAccounts();renderCourses()}
+function courseTime(c){var t=(c.startTime||'')+(c.endTime?' - '+c.endTime:'');return t||'—'}
+function renderCourses(){var el=document.getElementById('coursesTable');if(!el)return;var arr=data.courses||[];
+ el.innerHTML=arr.length?arr.map(function(c){return '<tr><td><b>'+safe(c.name)+'</b></td><td>'+safe(c.duration||'—')+'</td><td>'+money(c.fee)+'</td><td>'+safe(c.days||'—')+'</td><td>'+safe(courseTime(c))+'</td><td class="actions-cell"><button class="btn outline" onclick="openCourseModal(&#39;'+c.id+'&#39;)">Edit</button><button class="btn danger" onclick="deleteCourse(&#39;'+c.id+'&#39;)">Delete</button></td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">No courses yet. Click Add Course.</div></td></tr>'}
+function openCourseModal(cid){var c=cid?(data.courses||[]).find(function(x){return x.id===cid}):null;c=c||{};
+ openModal(cid?'Edit Course':'Add Course','<form class="form-grid" onsubmit="saveCourse(event,&#39;'+(cid||'')+'&#39;)">'+
+ '<div class="field full"><label>Course name *</label><input name="name" required value="'+safe(c.name||'')+'"></div>'+
+ '<div class="field"><label>Duration</label><input name="duration" placeholder="e.g. 3 months" value="'+safe(c.duration||'')+'"></div>'+
+ '<div class="field"><label>Course fee (PKR) *</label><input name="fee" type="number" min="0" required value="'+Number(c.fee||0)+'"></div>'+
+ '<div class="field"><label>Days</label><input name="days" placeholder="e.g. Mon-Fri" value="'+safe(c.days||'')+'"></div>'+
+ '<div class="field"><label>Start time</label><input name="startTime" placeholder="e.g. 4:00 PM" value="'+safe(c.startTime||'')+'"></div>'+
+ '<div class="field"><label>End time</label><input name="endTime" placeholder="e.g. 6:00 PM" value="'+safe(c.endTime||'')+'"></div>'+
+ '<div class="modal-actions full"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary">Save course</button></div></form>')}
+function saveCourse(e,cid){e.preventDefault();var f=new FormData(e.target);if(!data.courses)data.courses=[];
+ var o={id:cid||id('CRS'),name:String(f.get('name')).trim(),duration:f.get('duration'),fee:Number(f.get('fee')||0),days:f.get('days'),startTime:f.get('startTime'),endTime:f.get('endTime')};
+ var i=data.courses.findIndex(function(x){return x.id===cid});if(cid&&i>=0)data.courses[i]=o;else data.courses.push(o);
+ save();closeModal();toast('Course saved')}
+function deleteCourse(cid){if(!confirm('Delete this course? Existing students keep their course name.'))return;data.courses=(data.courses||[]).filter(function(x){return x.id!==cid});save();toast('Course deleted')}
+
+function courseOptions(){var cs=data.courses||[];return '<option value="">Select course</option>'+cs.map(function(c){return '<option value="'+safe(c.name)+'" data-fee="'+Number(c.fee||0)+'" data-dur="'+safe(c.duration||'')+'">'+safe(c.name)+'</option>'}).join('')+'<option value="__other">Other (type manually)</option>'}
+function courseChosen(sel){var f=sel.form,o=sel.options[sel.selectedIndex],man=f.querySelector('.manualCourse');
+ if(sel.value==='__other'){man.style.display='block';man.querySelector('input').required=true;return}
+ man.style.display='none';man.querySelector('input').required=false;
+ if(sel.value){f.elements['fee'].value=o.getAttribute('data-fee');f.elements['duration'].value=o.getAttribute('data-dur')}}
+function openMainStudentModal(){openModal('New Student Admission — '+PROGNAMES[PROG],'<form class="form-grid" onsubmit="saveStudent(event)">'+
+ '<div class="field"><label>Student full name *</label><input name="name" required></div>'+
+ '<div class="field"><label>Father name</label><input name="father"></div>'+
+ '<div class="field"><label>Phone / WhatsApp</label><input name="phone"></div>'+
+ '<div class="field"><label>Email</label><input name="email" type="email"></div>'+
+ '<div class="field"><label>Course *</label><select name="coursesel" required onchange="courseChosen(this)">'+courseOptions()+'</select></div>'+
+ '<div class="field manualCourse" style="display:none"><label>Course name (manual)</label><input name="course" placeholder="e.g. Full Stack Development"></div>'+
+ '<div class="field"><label>Course duration</label><input name="duration" placeholder="e.g. 3 months"></div>'+
+ '<div class="field"><label>Total course fee (PKR) *</label><input name="fee" type="number" min="0" required></div>'+
+ '<div class="field"><label>Discount (PKR)</label><input name="discount" type="number" min="0" value="0"></div>'+
+ '<div class="field"><label>Admission date</label><input name="date" type="date" value="'+dateNow()+'"></div>'+
+ '<div class="field"><label>Status</label><select name="status"><option>Active</option><option>Completed</option><option>Dropped</option><option>Suspended</option></select></div>'+
+ '<div class="field full"><label>Address / Notes</label><textarea name="notes"></textarea></div>'+
+ '<div class="modal-actions full"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary">Save admission</button></div></form>')}
+function saveStudent(e){e.preventDefault();var f=new FormData(e.target),fee=Number(f.get('fee')),discount=Math.min(fee,Number(f.get('discount')||0));
+ var cname=f.get('coursesel')==='__other'?String(f.get('course')||'').trim():f.get('coursesel');
+ if(!cname){toast('Select a course');return}
+ var prefix=PROG==='ads'?'ADS-':'TIT-';
+ var s={id:id('ST'),studentId:prefix+(1000+data.students.length+1),name:f.get('name'),father:f.get('father'),phone:f.get('phone'),email:f.get('email'),course:cname,duration:f.get('duration'),fee:fee,discount:discount,finalFee:fee-discount,admissionDate:f.get('date')||dateNow(),status:f.get('status'),notes:f.get('notes')};
+ data.students.push(s);save();closeModal();toast('Admission saved');openStudentAdmissionActions(s.id)}
+
+function parseCSV(t){var rows=[],row=[],cur='',q=false,Q=String.fromCharCode(34),CR=String.fromCharCode(13);
+ for(var i=0;i<t.length;i++){var ch=t.charAt(i);
+  if(q){if(ch===Q){if(t.charAt(i+1)===Q){cur+=Q;i++}else q=false}else cur+=ch}
+  else if(ch===Q)q=true;
+  else if(ch===',')  {row.push(cur);cur=''}
+  else if(ch===CR){}
+  else if(ch===NL){row.push(cur);cur='';rows.push(row);row=[]}
+  else cur+=ch}
+ if(cur!==''||row.length){row.push(cur);rows.push(row)}
+ return rows.filter(function(r){return r.join('').trim()!==''})}
+function cell(row,j){return j>=0&&row[j]!=null?String(row[j]).trim():''}
+function importRows(rows){if(rows.length<2)return 0;
+ var h=rows[0].map(function(x){return String(x).trim().toLowerCase()});
+ function ix(){for(var a=0;a<arguments.length;a++){var j=h.indexOf(arguments[a]);if(j>=0)return j}return -1}
+ var iN=ix('name','student','student name'),iF=ix('father','father name'),iP=ix('phone','whatsapp','mobile'),iE=ix('email'),iC=ix('course'),iD=ix('duration'),iFee=ix('fee','total fee'),iDis=ix('discount'),iDt=ix('date','admission date'),iS=ix('status'),iPaid=ix('paid','amount paid');
+ if(iN<0)return -1;
+ var n=0,prefix=PROG==='ads'?'ADS-':'TIT-';
+ for(var r=1;r<rows.length;r++){var row=rows[r],name=cell(row,iN);if(!name)continue;
+  var cname=cell(row,iC),crs=(data.courses||[]).find(function(c){return String(c.name).toLowerCase()===cname.toLowerCase()});
+  var fee=Number(cell(row,iFee)||0)||(crs?Number(crs.fee||0):0),dis=Math.min(fee,Number(cell(row,iDis)||0)),date=cell(row,iDt);
+  if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date))date=dateNow();
+  var s={id:id('ST'),studentId:prefix+(1000+data.students.length+1),name:name,father:cell(row,iF),phone:cell(row,iP),email:cell(row,iE),course:crs?crs.name:cname,duration:cell(row,iD)||(crs?crs.duration:''),fee:fee,discount:dis,finalFee:fee-dis,admissionDate:date,status:cell(row,iS)||'Active',notes:''};
+  data.students.push(s);
+  var paid=Number(cell(row,iPaid)||0);
+  if(paid>0){var acc=Object.keys(data.accounts)[0]||'Cash',p={id:id('PAY'),receipt:id('REC'),studentId:s.id,amount:paid,date:date,method:'Cash',account:acc,note:'Imported'};data.payments.push(p);recordAccount(acc,paid,'in','Fee payment '+p.receipt,date)}
+  n++}
+ return n}
+function importStudents(e){var file=e.target.files[0];if(!file)return;var rd=new FileReader();
+ rd.onload=function(){var rows=parseCSV(String(rd.result).replace(String.fromCharCode(65279),''));
+  var count=Math.max(0,rows.length-1);
+  if(!count){toast('CSV is empty');e.target.value='';return}
+  if(!confirm('Import '+count+' rows into '+PROGNAMES[PROG]+'?')){e.target.value='';return}
+  var n=importRows(rows);
+  if(n<0)toast('CSV needs a "name" column in the first row');else{save();toast(n+' students imported')}
+  e.target.value=''};
+ rd.readAsText(file)}
+
+function renderProgSwitch(){var el=document.getElementById('progSwitch');if(!el)return;
+ el.innerHTML=PROGS.map(function(p){return '<button class="'+(p===PROG?'on':'')+'" onclick="switchProgram(&#39;'+p+'&#39;)">'+PROGNAMES[p]+'</button>'}).join('');
+ var b=document.getElementById('brandSub');if(b)b.textContent=PROG==='ads'?'ADP Program':'Institute ERP';
+ document.title=(PROG==='ads'?'ADP Program':'Techrution Institute')+' ERP';
+ document.body.classList.toggle('ads',PROG==='ads')}
+function switchProgram(p){if(!PROGNAMES[p]||p===PROG)return;PROG=p;localStorage.setItem('techrutionERP_prog',p);data=DBS[PROG];renderProgSwitch();closeModal();go('dashboard')}
+var _go=go;
+go=function(p){_go(p);renderProgSwitch();if(p==='dashboard'&&PROG==='ads')document.getElementById('pageSub').textContent='ADP Program overview & financial snapshot'};
+
+function backupData(){var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='techrution-'+PROG+'-backup-'+dateNow()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup downloaded')}
+function restoreData(e){var file=e.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var incoming=JSON.parse(reader.result);if(!incoming.students||!incoming.payments||!incoming.accounts)throw Error();if(confirm('Restore backup into '+PROGNAMES[PROG]+'? This will replace its current records.')){setData(Object.assign(blank(),incoming));save();toast('Backup restored')}}catch(x){toast('Invalid backup file')}e.target.value=''};reader.readAsText(file)}
+function clearData(){if(confirm('Delete ALL records of '+PROGNAMES[PROG]+' (also from cloud)? Download a backup first.')){setData(blank());save();toast('Data reset')}}
+
+
+/* ===== ADP departments & subjects (added) ===== */
+var DEPT_KEYS=['CS','IT','English'];
+var DEPTS={CS:{label:'ADP (CS)'},IT:{label:'ADP (IT)'},English:{label:'ADP (English)'}};
+var CURDEPT='CS',ONDEPT=false;
+var DEFAULT_SUBJECTS={
+ CS:['Programming Fundamentals','Introduction to ICT','Discrete Structures','Object Oriented Programming','Data Structures and Algorithms','Database Systems','Computer Networks','Operating Systems','Web Technologies','Software Engineering','Calculus','Linear Algebra','English Composition','Islamic Studies','Pakistan Studies'],
+ IT:['Introduction to ICT','Programming Fundamentals','Digital Logic Design','Database Management Systems','Web Development','Networking Fundamentals','Operating Systems','Information Security','Cloud Computing Basics','Statistics','English Composition','Islamic Studies','Pakistan Studies'],
+ English:['Introduction to Literature','English Grammar and Composition','Phonetics and Phonology','Introduction to Linguistics','Poetry','Drama','Fiction','Communication Skills','Academic Writing','Urdu','Islamic Studies','Pakistan Studies']};
+function splitSubj(t){return t?String(t).split(' | ').filter(Boolean):[]}
+function deptLabel(k){return DEPTS[k]?DEPTS[k].label:k}
+
+function loadDefaultSubjects(show){if(!data.subjects)data.subjects=[];var added=0;
+ DEPT_KEYS.forEach(function(k){DEFAULT_SUBJECTS[k].forEach(function(n){var ex=data.subjects.some(function(x){return x.dept===k&&x.name.toLowerCase()===n.toLowerCase()});if(!ex){data.subjects.push({id:id('SUB'),name:n,dept:k});added++}})});
+ if(added)save();if(show)toast(added?added+' subjects added':'Default subjects already added');return added}
+function renderSubjects(){var el=document.getElementById('subjectsTable');if(!el)return;var fl=document.getElementById('subjFilter'),f=fl?fl.value:'';
+ var arr=(data.subjects||[]).filter(function(x){return !f||x.dept===f}).sort(function(a,b){return DEPT_KEYS.indexOf(a.dept)-DEPT_KEYS.indexOf(b.dept)||a.name.localeCompare(b.name)});
+ el.innerHTML=arr.length?arr.map(function(x){return '<tr><td><b>'+safe(x.name)+'</b></td><td>'+safe(deptLabel(x.dept))+'</td><td class="actions-cell"><button class="btn outline" onclick="openSubjectModal(&#39;'+x.id+'&#39;)">Edit</button><button class="btn danger" onclick="deleteSubject(&#39;'+x.id+'&#39;)">Delete</button></td></tr>'}).join(''):'<tr><td colspan="3"><div class="empty">No subjects yet. Click Add Subject.</div></td></tr>'}
+function openSubjectModal(sid){var x=sid?(data.subjects||[]).find(function(s){return s.id===sid}):null;x=x||{};
+ openModal(sid?'Edit Subject':'Add Subject','<form class="form-grid" onsubmit="saveSubject(event,&#39;'+(sid||'')+'&#39;)">'+
+ '<div class="field full"><label>Subject name *</label><input name="name" required value="'+safe(x.name||'')+'"></div>'+
+ '<div class="field full"><label>Department *</label><select name="dept">'+DEPT_KEYS.map(function(k){return '<option value="'+k+'"'+((x.dept||CURDEPT)===k?' selected':'')+'>'+DEPTS[k].label+'</option>'}).join('')+'</select></div>'+
+ '<div class="modal-actions full"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary">Save subject</button></div></form>')}
+function saveSubject(e,sid){e.preventDefault();var f=new FormData(e.target);if(!data.subjects)data.subjects=[];
+ var o={id:sid||id('SUB'),name:String(f.get('name')).trim(),dept:f.get('dept')};
+ var i=data.subjects.findIndex(function(x){return x.id===sid});if(sid&&i>=0)data.subjects[i]=o;else data.subjects.push(o);
+ save();closeModal();toast('Subject saved')}
+function deleteSubject(sid){if(!confirm('Delete this subject? Students keep their saved subjects.'))return;data.subjects=(data.subjects||[]).filter(function(x){return x.id!==sid});save();toast('Subject deleted')}
+
+function subjBoxHtml(dept,checked){checked=checked||[];
+ var list=(data.subjects||[]).filter(function(x){return x.dept===dept}).sort(function(a,b){return a.name.localeCompare(b.name)});
+ if(!dept)return '<div class="mini" style="grid-column:1/-1">Select a department to see its subjects.</div>';
+ if(!list.length)return '<div class="mini" style="grid-column:1/-1">No subjects for this department yet. Add them from the Subjects page.</div>';
+ return '<label class="all"><input type="checkbox" onchange="toggleAllSubj(this)"> Select all</label>'+list.map(function(x){return '<label><input type="checkbox" name="subj" value="'+safe(x.name)+'"'+(checked.indexOf(x.name)>=0?' checked':'')+'> '+safe(x.name)+'</label>'}).join('')}
+function toggleAllSubj(cb){var boxes=cb.form.querySelectorAll('input[name=subj]');for(var i=0;i<boxes.length;i++)boxes[i].checked=cb.checked}
+function deptChosen(sel){document.getElementById('subjBox').innerHTML=subjBoxHtml(sel.value,[])}
+function deptOptions(sel){return '<option value="">Select department</option>'+DEPT_KEYS.map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+DEPTS[k].label+'</option>'}).join('')}
+
+function openAdpAdmission(){var pre=ONDEPT?CURDEPT:'';
+ openModal('New Admission — ADP','<form class="form-grid" onsubmit="saveAdpStudent(event)">'+
+ '<div class="field"><label>Student full name *</label><input name="name" required></div>'+
+ '<div class="field"><label>Father name</label><input name="father"></div>'+
+ '<div class="field"><label>Phone / WhatsApp</label><input name="phone"></div>'+
+ '<div class="field"><label>Email</label><input name="email" type="email"></div>'+
+ '<div class="field full"><label>Department *</label><select name="dept" required onchange="deptChosen(this)">'+deptOptions(pre)+'</select></div>'+
+ '<div class="full"><span class="sublabel">Subjects (select all that apply)</span><div class="subjbox" id="subjBox">'+subjBoxHtml(pre,[])+'</div></div>'+
+ '<div class="field"><label>Total fee (PKR) *</label><input name="fee" type="number" min="0" required></div>'+
+ '<div class="field"><label>Discount (PKR)</label><input name="discount" type="number" min="0" value="0"></div>'+
+ '<div class="field"><label>Admission date</label><input name="date" type="date" value="'+dateNow()+'"></div>'+
+ '<div class="field"><label>Status</label><select name="status"><option>Active</option><option>Completed</option><option>Dropped</option><option>Suspended</option></select></div>'+
+ '<div class="field full"><label>Address / Notes</label><textarea name="notes"></textarea></div>'+
+ '<div class="modal-actions full"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary">Save admission</button></div></form>')}
+function openStudentModal(){if(PROG==='ads')openAdpAdmission();else openMainStudentModal()}
+function nextAdpId(dept){var n=data.students.filter(function(s){return s.dept===dept}).length;return 'ADP-'+dept+'-'+(1000+n+1)}
+function saveAdpStudent(e){e.preventDefault();var f=new FormData(e.target),dept=f.get('dept');if(!dept){toast('Select a department');return}
+ var fee=Number(f.get('fee')),discount=Math.min(fee,Number(f.get('discount')||0)),subs=f.getAll('subj');
+ var s={id:id('ST'),studentId:nextAdpId(dept),name:f.get('name'),father:f.get('father'),phone:f.get('phone'),email:f.get('email'),course:deptLabel(dept),dept:dept,subjects:subs.join(' | '),duration:'',fee:fee,discount:discount,finalFee:fee-discount,admissionDate:f.get('date')||dateNow(),status:f.get('status'),notes:f.get('notes')};
+ data.students.push(s);save();closeModal();toast('Admission saved');openStudentAdmissionActions(s.id)}
+
+function renderDeptPage(q){var tb=document.getElementById('deptTable');if(!tb)return;q=(q||'').toLowerCase();
+ document.getElementById('deptTitle').textContent=deptLabel(CURDEPT)+' — Students';
+ var arr=data.students.filter(function(s){return s.dept===CURDEPT&&[s.name,s.studentId,s.phone,s.subjects].join(' ').toLowerCase().includes(q)});
+ tb.innerHTML=arr.length?arr.map(function(s){var subs=splitSubj(s.subjects);return '<tr><td><b>'+safe(s.studentId)+'</b></td><td>'+safe(s.name)+'<div class="row-meta">'+safe(s.phone||'—')+'</div></td><td>'+subs.length+' subjects<div class="row-meta">'+safe(subs.slice(0,2).join(', ')+(subs.length>2?'…':''))+'</div></td><td>'+money(s.finalFee)+'</td><td style="color:var(--green)">'+money(studentPaid(s))+'</td><td style="color:var(--amber)">'+money(due(s))+'</td><td><span class="pill '+(s.status==='Active'?'activepill':'pending')+'">'+safe(s.status)+'</span></td><td class="actions-cell"><button class="btn soft" onclick="openFeeModal(&#39;'+s.id+'&#39;)">Fee</button><button class="btn outline" onclick="studentDetails(&#39;'+s.id+'&#39;)">View</button></td></tr>'}).join(''):'<tr><td colspan="8"><div class="empty">No students in this department yet. Click Add Student.</div></td></tr>'}
+function renderDeptCards(){var el=document.getElementById('deptCards');if(!el)return;
+ el.innerHTML=DEPT_KEYS.map(function(k){var arr=data.students.filter(function(s){return s.dept===k}),d=arr.reduce(function(a,s){return a+due(s)},0);return stat(deptLabel(k),arr.length+' students','♙','Fee due '+money(d))}).join('')}
+function renderAll(){renderDashboard();renderStudents();renderFees();renderExpenses();renderBills();renderIncome();renderLedger();renderReports();renderAccounts();renderCourses();renderDeptCards();renderDeptPage();renderSubjects()}
+
+var _sd=studentDetails;
+studentDetails=function(sid){_sd(sid);var s=data.students.find(function(x){return x.id===sid});
+ if(s&&s.dept){var subs=splitSubj(s.subjects);document.getElementById('modalBody').insertAdjacentHTML('afterbegin','<div class="panel" style="box-shadow:none;margin-bottom:14px"><b>'+safe(deptLabel(s.dept))+'</b><div class="row-meta" style="margin:6px 0 10px">Subjects ('+subs.length+'): '+safe(subs.join(', ')||'none selected')+'</div><button class="btn outline" onclick="openEditSubjects(&#39;'+s.id+'&#39;)">Edit subjects</button></div>')}};
+function openEditSubjects(sid){var s=data.students.find(function(x){return x.id===sid});if(!s)return;
+ openModal('Subjects — '+s.name,'<form onsubmit="saveEditSubjects(event,&#39;'+sid+'&#39;)"><span class="sublabel">'+safe(deptLabel(s.dept))+'</span><div class="subjbox">'+subjBoxHtml(s.dept,splitSubj(s.subjects))+'</div><div class="modal-actions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary">Save subjects</button></div></form>')}
+function saveEditSubjects(e,sid){e.preventDefault();var s=data.students.find(function(x){return x.id===sid});if(!s)return;s.subjects=new FormData(e.target).getAll('subj').join(' | ');save();closeModal();toast('Subjects updated')}
+
+function normDept(t){var x=String(t||'').trim().toLowerCase();
+ if(x==='cs'||x==='adp (cs)'||x==='computer science')return 'CS';
+ if(x==='it'||x==='adp (it)'||x==='information technology')return 'IT';
+ if(x.indexOf('eng')===0||x==='adp (english)')return 'English';return ''}
+function importRows(rows){if(rows.length<2)return 0;
+ var h=rows[0].map(function(x){return String(x).trim().toLowerCase()});
+ function ix(){for(var a=0;a<arguments.length;a++){var j=h.indexOf(arguments[a]);if(j>=0)return j}return -1}
+ var iN=ix('name','student','student name'),iF=ix('father','father name'),iP=ix('phone','whatsapp','mobile'),iE=ix('email'),iC=ix('course'),iD=ix('duration'),iFee=ix('fee','total fee'),iDis=ix('discount'),iDt=ix('date','admission date'),iS=ix('status'),iPaid=ix('paid','amount paid'),iDep=ix('dept','department'),iSub=ix('subjects');
+ if(iN<0)return -1;
+ var n=0,adp=PROG==='ads';
+ for(var r=1;r<rows.length;r++){var row=rows[r],name=cell(row,iN);if(!name)continue;
+  var dept='',cname=cell(row,iC),crs=null,sid='';
+  if(adp){dept=normDept(cell(row,iDep))||(ONDEPT?CURDEPT:'');if(!dept)continue;cname=deptLabel(dept);sid=nextAdpId(dept)}
+  else{crs=(data.courses||[]).find(function(c){return String(c.name).toLowerCase()===cname.toLowerCase()});sid='TIT-'+(1000+data.students.length+1)}
+  var fee=Number(cell(row,iFee)||0)||(crs?Number(crs.fee||0):0),dis=Math.min(fee,Number(cell(row,iDis)||0)),date=cell(row,iDt);
+  if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date))date=dateNow();
+  var subs=iSub>=0?cell(row,iSub).split('|').join(';').split(';').map(function(x){return x.trim()}).filter(Boolean).join(' | '):'';
+  var s={id:id('ST'),studentId:sid,name:name,father:cell(row,iF),phone:cell(row,iP),email:cell(row,iE),course:crs?crs.name:cname,dept:dept,subjects:subs,duration:cell(row,iD)||(crs?crs.duration:''),fee:fee,discount:dis,finalFee:fee-dis,admissionDate:date,status:cell(row,iS)||'Active',notes:''};
+  data.students.push(s);
+  var paid=Number(cell(row,iPaid)||0);
+  if(paid>0){var acc=Object.keys(data.accounts)[0]||'Cash',p={id:id('PAY'),receipt:id('REC'),studentId:s.id,amount:paid,date:date,method:'Cash',account:acc,note:'Imported'};data.payments.push(p);recordAccount(acc,paid,'in','Fee payment '+p.receipt,date)}
+  n++}
+ return n}
+
+var _go2=go;
+go=function(p){ONDEPT=false;
+ if(p.indexOf('dept_')===0){
+  if(PROG!=='ads'){p='dashboard'}
+  else{CURDEPT=p.slice(5);if(!DEPTS[CURDEPT])CURDEPT='CS';ONDEPT=true;_go2('deptpage');
+   document.getElementById('pageTitle').textContent=deptLabel(CURDEPT);
+   document.getElementById('pageSub').textContent='Students, subjects and fees of '+deptLabel(CURDEPT);
+   var bs=document.querySelectorAll('#nav button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('active',bs[i].dataset.page===p);
+   return}}
+ if(PROG==='ads'&&!(data.subjects||[]).length&&!localStorage.getItem('tit_subj_seeded')){localStorage.setItem('tit_subj_seeded','1');loadDefaultSubjects(false)}
+ _go2(p)};
+
+renderProgSwitch();renderAll();
+</script>
+<script>
+(function(){
+var URL0='https://ihujjofciivzrwosibbs.supabase.co',LS='tit_sb';
+function $(i){return document.getElementById(i)}
+var sb,timer,rt,lastPush=0,pending=false,pushing=false,again=false,snap={};
+var T={students:'erp_students',payments:'erp_payments',expenses:'erp_expenses',bills:'erp_bills',income:'erp_income',accountTx:'erp_account_tx',courses:'courses',subjects:'erp_subjects'};
+var M={
+ students:{id:'id',studentId:'student_id',name:'name',father:'father',phone:'phone',email:'email',course:'course',duration:'duration',fee:'fee',discount:'discount',finalFee:'final_fee',admissionDate:'admission_date',status:'status',notes:'notes',dept:'dept',subjects:'subjects'},
+ payments:{id:'id',receipt:'receipt',studentId:'student_id',amount:'amount',date:'date',method:'method',account:'account',note:'note',reversed:'reversed'},
+ expenses:{id:'id',title:'title',category:'category',amount:'amount',date:'date',status:'status',account:'account',vendor:'vendor',note:'note'},
+ bills:{id:'id',title:'title',category:'category',amount:'amount',dueDate:'due_date',date:'date',frequency:'frequency',status:'status',account:'account',note:'note'},
+ income:{id:'id',title:'title',category:'category',amount:'amount',date:'date',account:'account',note:'note'},
+ accountTx:{id:'id',account:'account',in:'in_amt',out:'out_amt',desc:'descr',date:'date'},
+ courses:{id:'id',name:'name',duration:'duration',fee:'fee',days:'days',startTime:'start_time',endTime:'end_time'},
+ subjects:{id:'id',name:'name',dept:'dept'}};
+var NUM={fee:1,discount:1,finalFee:1,amount:1,in:1,out:1},DT={admissionDate:1,date:1,dueDate:1};
+function toRow(k,o){var r={};Object.keys(M[k]).forEach(function(f){var c=M[k][f],v=o[f];if(NUM[f])v=Number(v||0);else if(DT[f])v=v||null;else if(f==='reversed')v=!!v;else v=(v==null?'':v);r[c]=v});return r}
+function fromRow(k,r){var o={};Object.keys(M[k]).forEach(function(f){var c=M[k][f],v=r[c];if(NUM[f])v=Number(v||0);else if(f==='reversed')v=!!v;else v=(v==null?'':v);o[f]=v});return o}
+function cfg(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}}
+var lock=$('appLock');
+lock.querySelector('.lock-card').innerHTML='<div class="lock-mark">T</div><h2>Techrution ERP</h2><p>Sign in to open institute records</p><form id="cl"><input id="cEmail" type="email" placeholder="Email" required style="letter-spacing:normal;font-size:15px"><input id="cPass" type="password" placeholder="Password" required style="letter-spacing:normal;font-size:15px"><div id="cKeyBox"><input id="cKey" type="password" placeholder="Supabase anon / publishable key" style="letter-spacing:normal;font-size:13px"></div><button>Sign in</button></form><div id="cErr" style="color:#d44;font-size:12px;margin-top:10px"></div>';
+if(cfg().key)$('cKeyBox').style.display='none';
+function status(t){var e=$('cloudStatus');if(e)e.textContent=t}
+function fail(e){toast('Cloud save failed: '+e.message);status('○ Not synced');return false}
+async function push(){
+ for(var pi=0;pi<PROGS.length;pi++){
+  var p=PROGS[pi],d=DBS[p];
+  for(var k in T){
+   var sk=p+':'+k,old=snap[sk]||{},cur={},up=[];
+   (d[k]||[]).forEach(function(o){var r=toRow(k,o);r.program=p;if(!r.id)return;var s=JSON.stringify(r);cur[r.id]=s;if(old[r.id]!==s)up.push(r)});
+   var del=Object.keys(old).filter(function(i){return !(i in cur)});
+   if(up.length){var u=await sb.from(T[k]).upsert(up);if(u.error)return fail(u.error)}
+   if(del.length){var dl=await sb.from(T[k]).delete().in('id',del);if(dl.error)return fail(dl.error)}
+   snap[sk]=cur}
+  var ak=p+':acc',oa=snap[ak]||{},ca={},ua=[];
+  Object.keys(d.accounts||{}).forEach(function(name){var r={program:p,name:name,opening:Number(d.accounts[name]||0)},s=JSON.stringify(r);ca[name]=s;if(oa[name]!==s)ua.push(r)});
+  if(ua.length){var a=await sb.from('erp_accounts').upsert(ua,{onConflict:'program,name'});if(a.error)return fail(a.error)}
+  var delA=Object.keys(oa).filter(function(n){return !(n in ca)});
+  if(delA.length){var da=await sb.from('erp_accounts').delete().eq('program',p).in('name',delA);if(da.error)return fail(da.error)}
+  snap[ak]=ca}
+ lastPush=Date.now();status('● Cloud synced');return true}
+async function pushSafe(){if(pushing){again=true;return true}pushing=true;var ok=true;do{again=false;ok=await push()}while(again&&ok);pushing=false;return ok}
+async function pull(){
+ var ks=Object.keys(T);
+ var res=await Promise.all(ks.map(function(k){return sb.from(T[k]).select('*').order('seq')}).concat([sb.from('erp_accounts').select('*')]));
+ var bad=res.find(function(r){return r.error});if(bad){toast('Cloud load failed: '+bad.error.message);return null}
+ var accRows=res[ks.length].data,total=res.reduce(function(a,r){return a+r.data.length},0);
+ if(!total)return 0;
+ var nds={};
+ PROGS.forEach(function(p){var nd=blank(),old=DBS[p];if(old&&old.categories&&old.categories.length)nd.categories=old.categories;nds[p]=nd;snap[p+':acc']={};ks.forEach(function(k){snap[p+':'+k]={}})});
+ ks.forEach(function(k,i){res[i].data.forEach(function(r){var p=r.program||'main';if(!nds[p])return;var o=fromRow(k,r);nds[p][k].push(o);var rr=toRow(k,o);rr.program=p;snap[p+':'+k][rr.id]=JSON.stringify(rr)})});
+ var accBy={};accRows.forEach(function(r){var p=r.program||'main';(accBy[p]=accBy[p]||[]).push(r)});
+ PROGS.forEach(function(p){if(accBy[p]){nds[p].accounts={};accBy[p].forEach(function(r){nds[p].accounts[r.name]=Number(r.opening||0);snap[p+':acc'][r.name]=JSON.stringify({program:p,name:r.name,opening:Number(r.opening||0)})})}});
+ PROGS.forEach(function(p){DBS[p]=nds[p]});
+ data=DBS[PROG];
+ localStorage.setItem('techrutionERP_v2',JSON.stringify(DBS));renderProgSwitch();renderAll();return 1}
+async function boot(){
+ var r=await pull();
+ if(r===null){$('cErr').style.color='#d44';$('cErr').textContent='Cloud error: run the latest Supabase SQL (program columns) and try again.';return}
+ if(r===0&&!await pushSafe()){$('cErr').style.color='#d44';$('cErr').textContent='Could not upload data to cloud. Run the latest Supabase SQL.';return}
+ lock.style.display='none';renderProgSwitch();renderAll();status('● Cloud synced');
+ sb.channel('erp').on('postgres_changes',{event:'*',schema:'public'},function(p){var tb=String(p.table);if(!(tb.indexOf('erp_')===0||tb==='courses'))return;if(Date.now()-lastPush<2500||pending||pushing)return;clearTimeout(rt);rt=setTimeout(function(){pull().then(function(x){if(x)toast('Updated from another device')})},400)}).subscribe();
+ if(!$('so')){var b=document.createElement('button');b.id='so';b.className='btn outline';b.textContent='Sign out';b.onclick=function(){sb.auth.signOut().then(function(){location.reload()})};document.querySelector('.top-actions').appendChild(b)}}
+function mkClient(key){return supabase.createClient(URL0,key,{auth:{storage:window.sessionStorage}})}
+$('cl').onsubmit=async function(e){e.preventDefault();var err=$('cErr');err.style.color='#555';err.textContent='Signing in…';
+ try{
+  if(!window.supabase)throw new Error('Supabase library did not load. Check internet.');
+  var key=cfg().key||$('cKey').value.trim();
+  if(!key){$('cKeyBox').style.display='block';throw new Error('Paste the Supabase key.')}
+  sb=mkClient(key);
+  var r=await sb.auth.signInWithPassword({email:$('cEmail').value.trim(),password:$('cPass').value});
+  if(r.error)throw r.error;
+  localStorage.setItem(LS,JSON.stringify({url:URL0,key:key}));
+  await boot();
+ }catch(x){err.style.color='#d44';err.textContent=String(x.message||x)}};
+window.cloudPush=function(show){if(!sb)return;clearTimeout(timer);pending=true;timer=setTimeout(async function(){pending=false;var ok=await pushSafe();if(ok&&show)toast('Cloud sync completed')},show?0:600)};
+window.cloudSyncNow=function(){window.cloudPush(true)};
+window.cloudPullNow=async function(){if(!sb){toast('Sign in first');return}if(confirm('Replace this browser data with the cloud copy?')){var r=await pull();toast(r?'Cloud data loaded':'Cloud is empty')}};
+(async function(){var c=cfg();if(!c.key||!window.supabase)return;sb=mkClient(c.key);var s=await sb.auth.getSession();if(s.data&&s.data.session)await boot()})();
+})();
+</script>
+</body></html>
